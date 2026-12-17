@@ -1,10 +1,8 @@
-// THE NOON SALT TERRACES hands itself in here: the game in game/,
-// its four screenshots, and the dossier the judge reads, built with
-// the kit's vendored library under the stealth caps. Teal shade is
-// hidden, amber glare is exposed, red cone is seen — and the board
-// fills the sheet so all three read at thumbnail size.
-// Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Entry point: hand the game, its four screenshots and the
+// judge dossier to the grader. The scene fills the sheet —
+// one large readable noon terrace, slim footer HUD — and the
+// dossier embeds the root screenshots byte for byte.
+// Local run: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,14 +10,14 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
 import type { DossierCaps } from './vendor/makefun-game.ts';
 
-const here = fileURLToPath(new URL('.', import.meta.url));
+const root = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
-cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
+cpSync(join(root, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+if (existsSync(join(root, 'screenshots'))) {
+  cpSync(join(root, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 }
 
 const caps: DossierCaps = {

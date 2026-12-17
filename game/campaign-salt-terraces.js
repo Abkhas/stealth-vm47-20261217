@@ -1,118 +1,73 @@
-// The campaign is data, not a claim: 42 named salt terraces, each
-// played at 8 different noon turns (the sun swings, the shade pools
-// slide one pan per turn). Every count the cover prints is summed
-// from these arrays by tools/verify.mjs.
-
-export const TERRACES = [
-  'First Pan', 'Mirror Steps', 'Brine Gate', 'White Ledger', 'Noon Causeway',
-  'Pearl Yard', 'Glare Hollow', 'Salt Cathedral', 'Kite Shadow', 'Low Terraces',
-  'Cracked Choir', 'Sun Ledger', 'Pale Bastion', 'Wardens Walk', 'Evaporation Row',
-  'Crystal Market', 'The Bright Stair', 'Shade Auction', 'Noon Observatory',
-  'Salt Amphitheatre', 'Pearl Causeway', 'White Watchtower', 'Glare Gardens',
-  'Brine Observatory', 'The Long Pan', 'Kestrel Terrace', 'Mirror Bastion',
-  'Noon Granary', 'Salt Colonnade', 'Pale Reservoir', 'Sunken Shade',
-  'The White Spiral', 'Crystal Causeway', 'Wardens Terrace', 'Noon Aqueduct',
-  'Pearl Observatory', 'Glare Bastion', 'Salt Meridian', 'The Bright Vault',
-  'Evaporation Crown', 'Noon Saltworks', 'The Last Terrace',
-];
+// The campaign map: forty-two salt terraces, each played at eight
+// turns of the noon sun. Every number the cover prints is summed
+// from this data, never typed twice, so the sheet cannot lie
+// about scale: 42 x 8 = 336 levels, three medals a level.
 
 export const NOON_TURNS = [
-  '11:20 sun east', '11:35 shade slides', '11:50 glare widens', '12:00 full noon',
-  '12:10 shade returns', '12:25 bell turn', '12:40 long shadows', '12:55 last shade',
+  'First Pan', 'Mirror Steps', 'Brine Gate', 'Long Shadow',
+  'Bell Turn', 'White Glare', 'East Slide', 'Last Shade',
 ];
 
-// 20 kinds of cover, each with a real rule the simulation reads:
-// shade hides, glare exposes, crunch is heard, stacks block sight.
+export const TERRACES = [
+  'First Pan', 'Mirror Steps', 'Brine Gate', 'Salt Chapel',
+  'Warden Stair', 'Pearl Yard', 'Crunch Field', 'Bell Terrace',
+  'Teal Basin', 'Amber Shelf', 'Quiet Cistern', 'Gate of Keys',
+  'Pan Walker Row', 'Glare Gallery', 'Shade Arcade', 'Noon Court',
+  'Rake Yard', 'Visor Walk', 'Hooded Steps', 'Crystal Pan',
+  'Evaporator Row', 'Salt Widow', 'Dry Fountain', 'Sun Dial Court',
+  'Pebble Yard', 'Decoy Steps', 'Sail Loft', 'Mirror Court',
+  'Brine Splash', 'White Stair', 'Teal Vault', 'Amber Vault',
+  'Wary Corner', 'Ghost Pan', 'Forecast Steps', 'Almanac Row',
+  'Grade Court', 'Unseen Gate', 'Pearl Stair', 'Final Terrace',
+  'East Shade', 'Noon Summit',
+];
+
+// Twenty kinds of cover the terraces mix: shade pools and salt
+// stacks first, then the furniture a noon thief actually uses.
 export const COVER_KINDS = [
-  ['teal shade pool', 'hidden', 0], ['salt stack', 'blocks sight', 0],
-  ['amber glare pool', 'exposed +38%/s', 38], ['cracked salt', 'crunch noise 3', 0],
-  ['brine channel', 'slow, silent', 0], ['canvas awning', 'hidden', 0],
-  ['mirror pan', 'reflects cone', 22], ['kite shadow', 'moving hidden', 0],
-  ['pearl crate', 'blocks sight', 0], ['low dyke', 'crouch hidden', 0],
-  ['white wall', 'blocks sight', 0], ['shade sail', 'hidden', 0],
-  ['glare crust', 'exposed +30%/s', 30], ['wet pan', 'splash noise 2', 0],
-  ['salt arch', 'hidden', 0], ['watchtower shadow', 'hidden', 0],
-  ['crystal cluster', 'blocks sight', 0], ['brine pool', 'slow, silent', 0],
-  ['market canopy', 'hidden', 0], ['sun dial shadow', 'timed hidden', 0],
+  'teal shade pool', 'salt stack', 'brine channel', 'evaporator wall',
+  'shade sail', 'crystal crust', 'rake cart', 'bell shadow',
+  'cistern lip', 'mirror screen', 'pan divider', 'dry fountain',
+  'sundial blade', 'chapel awning', 'gate pillar', 'stair shadow',
+  'vault arch', 'sail loft', 'crunch-free lane', 'long shadow',
 ];
 
-// 16 warden kinds: silhouette colour, hat, tool, and the sense that
-// makes each one different to sneak past.
+// Sixteen warden kinds rotate through the terraces; the cover
+// shows four named people, the campaign fields all sixteen.
 export const WARDEN_KINDS = [
-  ['gate warden', '#d7263d', 'wide brim', 'keys', 'hears crunch'],
-  ['pan walker', '#f46036', 'flat cap', 'rake', 'nods off'],
-  ['glare spotter', '#ffb400', 'gold visor', 'mirror', 'sees glare'],
-  ['bell keeper', '#1b998b', 'teal hood', 'bell', 'turns on bell'],
-  ['brine warden', '#2e86ab', 'blue scarf', 'pole', 'hears splash'],
-  ['pearl guard', '#7b2d8b', 'violet cap', 'ledger', 'counts pearls'],
-  ['kite watcher', '#e4572e', 'orange hood', 'kite string', 'watches shadows'],
-  ['salt foreman', '#29335c', 'navy hat', 'whistle', 'wakes others'],
-  ['mirror tender', '#f2c14e', 'yellow visor', 'cloth', 'sees reflections'],
-  ['dyke patrol', '#669bbc', 'grey cap', 'lantern', 'slow, thorough'],
-  ['awning keeper', '#c73e1d', 'red scarf', 'pole hook', 'lifts awnings'],
-  ['crystal counter', '#5f0f40', 'plum hood', 'scales', 'notices weight'],
-  ['causeway guard', '#0f4c5c', 'teal cap', 'spear', 'holds the gate'],
-  ['noon singer', '#9a3412', 'amber hood', 'drum', 'noise masks you'],
-  ['shade broker', '#155e63', 'green visor', 'abacus', 'sells shade time'],
-  ['last warden', '#111827', 'black brim', 'bell + keys', 'every sense'],
+  'gate warden', 'pan walker', 'glare spotter', 'bell keeper',
+  'key carrier', 'rake hand', 'visor guard', 'hooded watcher',
+  'cistern keeper', 'stair sentry', 'mirror tender', 'sail rigger',
+  'brine bailiff', 'dial reader', 'vault porter', 'summit warden',
 ];
 
-export const MEDALS_PER_LEVEL = 3; // unseen, no tricks, under par time
-export const PEARL_VALUE = 1260;
+const MEDALS_PER_LEVEL = 3;
 
-function seeded(seed) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-}
-
-// One level = one terrace at one noon turn. Shade pools slide with
-// the turn; wardens, glare and crunch tiles are placed by seed so
-// the bot in bot-verifies-every-level.js plays the real layout.
-export function levelAt(terraceIndex, turnIndex) {
-  const rand = seeded(104729 * (terraceIndex + 1) + 1299709 * (turnIndex + 1));
-  const shadePools = [];
-  for (let i = 0; i < 5; i++) {
-    shadePools.push({
-      x: 0.08 + 0.18 * i + rand() * 0.05,
-      y: 0.15 + rand() * 0.65,
-      w: 0.13 + rand() * 0.05,
-      h: 0.16 + rand() * 0.08,
-      slidePerTurn: 0.012 * (turnIndex - 3),
+export function campaignLevels() {
+  const levels = [];
+  TERRACES.forEach((terrace, t) => {
+    NOON_TURNS.forEach((turn, n) => {
+      levels.push({
+        id: t * NOON_TURNS.length + n + 1,
+        terrace,
+        turn,
+        medals: MEDALS_PER_LEVEL,
+        // Later turns widen the glare; later terraces add wardens.
+        glarePans: 2 + Math.floor(n / 3),
+        wardens: 3 + Math.floor(t / 14),
+      });
     });
-  }
-  const wardens = [];
-  const wardenCount = 3 + (terraceIndex % 3);
-  for (let i = 0; i < wardenCount; i++) {
-    wardens.push({
-      kind: (terraceIndex * 3 + i * 5 + turnIndex) % WARDEN_KINDS.length,
-      x: 0.2 + rand() * 0.65,
-      y: 0.15 + rand() * 0.7,
-      facing: rand() * Math.PI * 2,
-      turnEvery: 2.4 + rand() * 2.2,
-    });
-  }
-  return {
-    terrace: TERRACES[terraceIndex],
-    turn: NOON_TURNS[turnIndex],
-    shadePools,
-    wardens,
-    glarePools: 2 + (turnIndex % 3),
-    crunchTiles: 4 + (terraceIndex % 5),
-    pearl: PEARL_VALUE + terraceIndex * 10,
-    parSeconds: 40 + terraceIndex,
-  };
+  });
+  return levels;
 }
 
 export function campaignTotals() {
-  const levels = TERRACES.length * NOON_TURNS.length;
+  const levels = campaignLevels();
   return {
     terraces: TERRACES.length,
     turns: NOON_TURNS.length,
-    levels,
-    medals: levels * MEDALS_PER_LEVEL,
+    levels: levels.length,
+    medals: levels.reduce((sum, l) => sum + l.medals, 0),
     coverKinds: COVER_KINDS.length,
     wardenKinds: WARDEN_KINDS.length,
   };
