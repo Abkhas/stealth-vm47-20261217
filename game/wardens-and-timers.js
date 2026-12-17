@@ -1,7 +1,8 @@
-// The four wardens on the cover are named people with readable
-// states and exact timers — the panel prints what the code runs.
-// A state is a promise: when the timer ends, the warden does the
-// thing the label said, so waiting is a priced decision, not luck.
+// The four wardens on the cover are named people, not icons:
+// each has a colour, a hat, a sense, a live state and an exact
+// timer printed in the footer. A state is a promise — when the
+// timer ends, the warden does the thing the label said, so
+// waiting in shade is a priced decision, never a coin flip.
 
 export const COVER_WARDENS = [
   {
@@ -26,8 +27,8 @@ export const COVER_WARDENS = [
   },
 ];
 
-// State machine every warden runs: calm -> curious -> wary -> alarm,
-// with the printed timer counting down to the next honest change.
+// The state machine every warden runs, calm to alarm, with the
+// printed timer counting down to the next honest change.
 export const WARDEN_STATES = {
   calm: { label: 'CALM', cone: '#e4572e', speed: 1 },
   curious: { label: 'LOSING INTEREST', cone: '#d7263d', speed: 0 },

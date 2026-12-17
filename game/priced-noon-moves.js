@@ -1,7 +1,7 @@
-// Every next move is priced in dollars of pearl value, because at
-// noon nothing is free: crossing spends safety, waiting spends the
-// shade, and a trick spends silence. The rail prints these numbers;
-// the game charges exactly these numbers.
+// At noon nothing is free, so every commitment carries a price
+// in dollars of pearl value. Crossing spends safety, waiting
+// spends the shade toll, the bell spends silence. The footer
+// prints these exact numbers and the game charges them.
 
 export const NEXT_MOVES = [
   {
@@ -18,7 +18,8 @@ export const NEXT_MOVES = [
   },
 ];
 
-// The tricks rail: throwable, noise and shade tools, each priced.
+// Five tricks, each one priced, each one turning a head or
+// buying a pool of shade for a few honest seconds.
 export const TRICKS = [
   { name: 'salt pebble throw', price: 18, effect: 'turns one head 2.0s' },
   { name: 'crunch decoy step', price: 26, effect: 'false noise 3 pans away' },
@@ -27,9 +28,9 @@ export const TRICKS = [
   { name: 'brine splash', price: 22, effect: 'walker investigates splash' },
 ];
 
-// The forecast is printed before the sun moves: shade pools slide
-// one pan east at 12:10, the bell turn comes at 12:25, and the
-// glare widens at 11:50. Read it, then commit.
+// The forecast is printed before the sun moves: glare widens
+// at 11:50, shade slides one pan east at 12:10, the bell turn
+// comes at 12:25. Read it first, then commit your dollars.
 export const FORECAST = [
   { at: '11:50', what: 'glare widens +1 pan' },
   { at: '12:10', what: 'shade slides east' },
@@ -38,7 +39,7 @@ export const FORECAST = [
 ];
 
 export function priceOfMove(move, secondsWaited) {
-  // Waiting tolls grow by the second; the rail never lies about it.
+  // The shade toll grows by the second; the footer never lies.
   if (move.verb.startsWith('WAIT')) return move.cost + Math.round(secondsWaited * 3);
   return move.cost;
 }
